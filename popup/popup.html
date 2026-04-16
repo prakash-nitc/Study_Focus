@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=420">
+  <title>StudyFocus</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="app">
+    <!-- Animated BG -->
+    <div class="bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-glow">🧠</div>
+        <div>
+          <h1 class="title-text">StudyFocus</h1>
+          <p class="subtitle">Stay in the zone</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="streak-badge" id="streakBadge" title="Study Streak">
+          <span class="streak-icon">🔥</span>
+          <span class="streak-count" id="streakCount">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="home">
+        <span class="tab-icon">🏠</span>
+        <span class="tab-label">Home</span>
+      </button>
+      <button class="tab-btn" data-tab="settings">
+        <span class="tab-icon">⚙️</span>
+        <span class="tab-label">Settings</span>
+      </button>
+    </nav>
+
+    <!-- ═══════════════ HOME TAB ═══════════════ -->
+    <div class="tab-content active" id="tab-home">
+
+      <!-- Focus Mode -->
+      <div class="glass-card focus-card" id="focusCard">
+        <div class="card-row">
+          <div class="card-icon-wrap"><span>🔒</span></div>
+          <div class="card-info">
+            <h3>Focus Mode</h3>
+            <p class="card-sub" id="focusDesc">Lock to current tab</p>
+          </div>
+          <label class="glass-toggle">
+            <input type="checkbox" id="focusToggle">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+        <div class="focus-details" id="focusInfo" style="display:none">
+          <span class="focus-badge">🔗 <span id="focusDomain">—</span></span>
+        </div>
+      </div>
+
+      <!-- Daily Goal Progress Ring -->
+      <div class="glass-card goal-card">
+        <div class="goal-layout">
+          <div class="goal-ring-wrap">
+            <svg class="goal-ring" viewBox="0 0 120 120">
+              <circle class="goal-ring-bg" cx="60" cy="60" r="52" />
+              <circle class="goal-ring-fill" id="goalRingFill" cx="60" cy="60" r="52" stroke-dasharray="326.73"
+                stroke-dashoffset="326.73" />
+            </svg>
+            <div class="goal-ring-text">
+              <span class="goal-percent" id="goalPercent">0%</span>
+              <span class="goal-sub">of goal</span>
+            </div>
+          </div>
+          <div class="goal-info">
+            <h3>🎯 Daily Goal</h3>
+            <p class="goal-detail" id="goalDetail">0m / 120m</p>
+            <div class="goal-edit">
+              <input type="number" id="goalInput" class="glass-input-sm" value="120" min="10" max="720" step="10">
+              <span class="goal-unit">min</span>
+              <button class="btn-glass-sm" id="goalSetBtn">Set</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timers -->
+      <div class="timer-grid">
+        <div class="glass-card timer-card" id="studyTimerCard">
+          <span class="card-emoji">⏱️</span>
+          <h4 class="timer-title">Study Timer</h4>
+          <div class="timer-time" id="studyTimerDisplay">00:00:00</div>
+          <div class="timer-btns">
+            <button class="btn-glass" id="timerToggleBtn">Start</button>
+            <button class="btn-glass-ghost" id="timerResetBtn">Reset</button>
+          </div>
+          <div class="auto-pause-indicator" id="autoPauseIndicator" style="display:none">
+            <span>⏸️ Auto-paused</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Stats -->
+      <div class="glass-card stats-mini">
+        <div class="stats-mini-header">
+          <h3>📊 This Week</h3>
+          <button class="btn-link" id="openAnalyticsBtn">Full Analytics →</button>
+        </div>
+        <div class="stats-bars" id="statsChart"></div>
+        <div class="stats-totals">
+          Today: <span id="todayTotal">0m</span> &nbsp;·&nbsp; Week: <span id="weekTotal">0m</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══════════════ SETTINGS TAB ═══════════════ -->
+    <div class="tab-content" id="tab-settings">
+
+      <!-- Break Reminders -->
+      <div class="glass-card">
+        <h3 class="section-title">🧘 Break Reminders</h3>
+        <div class="setting-row">
+          <span>Enable smart breaks</span>
+          <label class="glass-toggle">
+            <input type="checkbox" id="breakToggle" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <span>Remind every</span>
+          <div class="setting-inline">
+            <input type="number" id="breakInterval" class="glass-input-sm" value="45" min="15" max="120" step="5">
+            <span>min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto-Pause -->
+      <div class="glass-card">
+        <h3 class="section-title">⏸️ Auto-Pause</h3>
+        <div class="setting-row">
+          <span>Pause timer when switching apps</span>
+          <label class="glass-toggle">
+            <input type="checkbox" id="autoPauseToggle" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+        <p class="setting-note">Timer auto-pauses when Chrome loses focus and resumes when you return.</p>
+      </div>
+
+      <!-- Blocked Sites -->
+      <div class="glass-card">
+        <h3 class="section-title">🚫 Blocked Sites</h3>
+        <div class="blocked-input-row">
+          <input type="text" id="blockedInput" class="glass-input" placeholder="Add site (e.g. reddit.com)">
+          <button class="btn-glass" id="addBlockedBtn">Add</button>
+        </div>
+        <div class="blocked-tags" id="blockedList"></div>
+        <p class="setting-note">Sites are blocked during active study sessions.</p>
+      </div>
+
+      <!-- Save button -->
+      <button class="btn-glass btn-save" id="saveSettingsBtn">💾 Save Settings</button>
+
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
