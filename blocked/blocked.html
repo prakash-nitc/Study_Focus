@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus — Site Blocked</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="blocked.css">
+</head>
+
+<body>
+    <div class="orbs">
+        <div class="orb o1"></div>
+        <div class="orb o2"></div>
+        <div class="orb o3"></div>
+    </div>
+    <div class="container">
+        <div class="glass-panel">
+            <div class="shield">🛡️</div>
+            <h1 class="headline">Stay Focused!</h1>
+            <p class="message" id="message">This site has been blocked to keep you in the zone.</p>
+            <div class="blocked-domain" id="blockedUrl"></div>
+
+            <div class="quote-glass">
+                <p class="q-text" id="qText">"The secret of getting ahead is getting started."</p>
+                <p class="q-author" id="qAuthor">— Mark Twain</p>
+            </div>
+
+            <div class="actions">
+                <button class="btn-back" id="goBackBtn">← Back to Study</button>
+                <button class="btn-close" id="closeTabBtn">Close Tab</button>
+            </div>
+
+            <div class="tips-glass">
+                <h3>💡 Quick Tips</h3>
+                <ul>
+                    <li>Take a deep breath and refocus</li>
+                    <li>Remember why you started this session</li>
+                    <li>Small consistent efforts lead to big results</li>
+                    <li>Your future self will thank you!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const reason = params.get('reason');
+        const url = params.get('url');
+
+        document.getElementById('message').textContent = reason === 'focus'
+            ? 'Focus Mode is ON. This site is outside your study zone.'
+            : 'This site is on your blocked list during study sessions.';
+
+        if (url) {
+            try { document.getElementById('blockedUrl').textContent = new URL(decodeURIComponent(url)).hostname; }
+            catch { }
+        }
+
+        const quotes = [
+            { t: "The secret of getting ahead is getting started.", a: "Mark Twain" },
+            { t: "Focus on being productive instead of busy.", a: "Tim Ferriss" },
+            { t: "It does not matter how slowly you go as long as you do not stop.", a: "Confucius" },
+            { t: "Don't watch the clock; do what it does. Keep going.", a: "Sam Levenson" },
+            { t: "The future depends on what you do today.", a: "Mahatma Gandhi" },
+            { t: "Discipline is the bridge between goals and accomplishment.", a: "Jim Rohn" },
+        ];
+        const q = quotes[Math.floor(Math.random() * quotes.length)];
+        document.getElementById('qText').textContent = `"${q.t}"`;
+        document.getElementById('qAuthor').textContent = `— ${q.a}`;
+
+        document.getElementById('goBackBtn').addEventListener('click', () => history.back());
+        document.getElementById('closeTabBtn').addEventListener('click', () => window.close());
+    </script>
+</body>
+
+</html>

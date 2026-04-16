@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFocus — Analytics Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="analytics.css">
+</head>
+
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <div class="dashboard">
+        <header class="dash-header">
+            <div class="dash-brand">
+                <span class="dash-logo">🧠</span>
+                <div>
+                    <h1 class="dash-title">StudyFocus Analytics</h1>
+                    <p class="dash-sub">Your study journey at a glance</p>
+                </div>
+            </div>
+            <div class="dash-stats">
+                <div class="dash-stat">
+                    <span class="dash-stat-val" id="totalHours">0h</span>
+                    <span class="dash-stat-lbl">Total Study</span>
+                </div>
+                <div class="dash-stat">
+                    <span class="dash-stat-val" id="avgDaily">0m</span>
+                    <span class="dash-stat-lbl">Daily Avg</span>
+                </div>
+                <div class="dash-stat">
+                    <span class="dash-stat-val" id="longestStreak">0</span>
+                    <span class="dash-stat-lbl">Best Streak</span>
+                </div>
+                <div class="dash-stat">
+                    <span class="dash-stat-val" id="totalDays">0</span>
+                    <span class="dash-stat-lbl">Active Days</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="dash-grid">
+            <!-- Weekly Chart -->
+            <div class="glass-panel wide">
+                <h3 class="panel-title">📊 Last 30 Days</h3>
+                <div class="chart-30" id="chart30"></div>
+            </div>
+
+            <!-- Study Heatmap -->
+            <div class="glass-panel wide">
+                <h3 class="panel-title">🔥 Study Heatmap (Last 90 Days)</h3>
+                <div class="heatmap-wrap">
+                    <div class="heatmap" id="heatmap"></div>
+                    <div class="heatmap-legend">
+                        <span>Less</span>
+                        <div class="heatmap-swatch" style="background:rgba(108,99,255,0.1)"></div>
+                        <div class="heatmap-swatch" style="background:rgba(108,99,255,0.3)"></div>
+                        <div class="heatmap-swatch" style="background:rgba(108,99,255,0.5)"></div>
+                        <div class="heatmap-swatch" style="background:rgba(108,99,255,0.7)"></div>
+                        <div class="heatmap-swatch" style="background:#6C63FF"></div>
+                        <span>More</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Productivity Score -->
+            <div class="glass-panel">
+                <h3 class="panel-title">⚡ Productivity Score</h3>
+                <div class="score-ring-wrap">
+                    <svg class="score-ring" viewBox="0 0 140 140">
+                        <defs>
+                            <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#6C63FF" />
+                                <stop offset="100%" stop-color="#00D9A6" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="score-bg" cx="70" cy="70" r="60" />
+                        <circle class="score-fill" id="scoreFill" cx="70" cy="70" r="60" stroke-dasharray="376.99"
+                            stroke-dashoffset="376.99" />
+                    </svg>
+                    <div class="score-text">
+                        <span class="score-val" id="scoreVal">0</span>
+                        <span class="score-label">/ 100</span>
+                    </div>
+                </div>
+                <p class="score-desc" id="scoreDesc">Start studying to see your score!</p>
+            </div>
+
+            <!-- Best Sessions -->
+            <div class="glass-panel">
+                <h3 class="panel-title">🏆 Top Study Days</h3>
+                <ul class="top-days" id="topDays"></ul>
+            </div>
+
+            <!-- Achievements -->
+            <div class="glass-panel wide">
+                <h3 class="panel-title">🎖️ All Achievements</h3>
+                <div class="ach-grid" id="achGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="analytics.js"></script>
+</body>
+
+</html>
