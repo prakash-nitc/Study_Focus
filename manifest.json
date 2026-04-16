@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "StudyFocus - Distraction Blocker & Study Timer",
+  "version": "2.0.0",
+  "description": "Stay focused while studying. Lock tabs, block distracting sites, track study time, grow a virtual pet, earn achievements, and boost productivity.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "notifications",
+    "webNavigation"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked/blocked.html",
+        "blocked/blocked.css",
+        "analytics/analytics.html",
+        "analytics/analytics.css",
+        "analytics/analytics.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
